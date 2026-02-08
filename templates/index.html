@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friday - Voice Assistant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</head>
+<body>
+    <div class="container-fluid vh-100">
+        <div class="row h-100">
+            <div class="col-md-3 bg-gradient-primary text-white p-4 sidebar">
+                <div class="text-center mb-4">
+                    <div class="assistant-icon mb-3">
+                        <i class="bi bi-mic-fill"></i>
+                    </div>
+                    <h4 class="mb-2">Friday-Voice-Assistant</h4>
+                    <p class="small text-white-50">Your AI-Powered Helper</p>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="text-uppercase small mb-3">Quick Commands</h6>
+                    <div class="list-group list-group-flush">
+                        <button class="list-group-item list-group-item-action bg-transparent text-white border-white-50" 
+                                onclick="sendTextCommand('What is the weather?')">
+                            <i class="bi bi-cloud-sun me-2"></i> Weather
+                        </button>
+                        <button class="list-group-item list-group-item-action bg-transparent text-white border-white-50" 
+                                onclick="sendTextCommand('Tell me the news')">
+                            <i class="bi bi-newspaper me-2"></i> News
+                        </button>
+                        <button class="list-group-item list-group-item-action bg-transparent text-white border-white-50" 
+                                onclick="sendTextCommand('Tell me a joke')">
+                            <i class="bi bi-emoji-smile me-2"></i> Joke
+                        </button>
+                        <button class="list-group-item list-group-item-action bg-transparent text-white border-white-50" 
+                                onclick="sendTextCommand('What time is it?')">
+                            <i class="bi bi-clock me-2"></i> Time
+                        </button>
+                        <button class="list-group-item list-group-item-action bg-transparent text-white border-white-50" 
+                                onclick="sendTextCommand('Remind me in 5 minutes')">
+                            <i class="bi bi-bell me-2"></i> Reminder
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="text-uppercase small mb-3">Features</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><i class="bi bi-check-circle me-2"></i> Voice Recognition</li>
+                        <li class="mb-2"><i class="bi bi-check-circle me-2"></i> Text-to-Speech</li>
+                        <li class="mb-2"><i class="bi bi-check-circle me-2"></i> Weather Updates</li>
+                        <li class="mb-2"><i class="bi bi-check-circle me-2"></i> News Headlines</li>
+                        <li class="mb-2"><i class="bi bi-check-circle me-2"></i> Reminders & Timers</li>
+                        <li class="mb-2"><i class="bi bi-check-circle me-2"></i> Entertainment</li>
+                    </ul>
+                </div>
+
+                <div class="mt-auto">
+                    <small class="text-white-50">
+                        <i class="bi bi-info-circle me-1"></i> 
+                        Commands: <span id="commandCount">0</span>
+                    </small>
+                </div>
+            </div>
+            <div class="col-md-9 d-flex flex-column">
+                <!-- Header -->
+                <div class="header bg-white shadow-sm p-3 mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="bi bi-mic-fill text-primary me-2"></i>
+                            Voice Assistant Dashboard
+                        </h5>
+                        <div>
+                            <span id="statusBadge" class="badge bg-secondary">Ready</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Voice Control -->
+                <div class="flex-grow-1 d-flex flex-column align-items-center justify-content-center p-4">
+                    <!-- Voice Animation -->
+                    <div class="voice-animation-container mb-4">
+                        <div id="voiceAnimation" class="voice-animation">
+                            <div class="pulse-ring"></div>
+                            <div class="pulse-ring delay-1"></div>
+                            <div class="pulse-ring delay-2"></div>
+                            <button id="micButton" class="mic-button" onclick="startListening()">
+                                <i class="bi bi-mic-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Status Text -->
+                    <div class="text-center mb-4">
+                        <h3 id="statusText" class="mb-2">Click the microphone to speak</h3>
+                        <p id="statusSubtext" class="text-muted">
+                            Say things like "What's the weather?" or "Tell me a joke"
+                        </p>
+                    </div>
+
+                    <!-- Text Input Alternative -->
+                    <div class="text-input-container w-100" style="max-width: 600px;">
+                        <div class="input-group input-group-lg">
+                            <input 
+                                type="text" 
+                                id="textInput" 
+                                class="form-control" 
+                                placeholder="Or type your command here..."
+                                onkeypress="handleKeyPress(event)"
+                            >
+                            <button class="btn btn-primary" onclick="sendTextInput()">
+                                <i class="bi bi-send-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Response Display -->
+                <div id="responseContainer" class="response-container bg-white shadow-sm rounded p-4 mb-4 d-none">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h6 class="mb-0">
+                            <i class="bi bi-chat-left-text text-primary me-2"></i>
+                            Response
+                        </h6>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="clearResponse()">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+                    <div id="responseContent"></div>
+                </div>
+
+                <!-- Command History -->
+                <div class="bg-white shadow-sm rounded p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0">
+                            <i class="bi bi-clock-history text-primary me-2"></i>
+                            Recent Commands
+                        </h6>
+                        <button class="btn btn-sm btn-outline-primary" onclick="clearHistory()">
+                            <i class="bi bi-trash"></i> Clear
+                        </button>
+                    </div>
+                    <div id="historyList" class="history-list">
+                        <p class="text-muted small mb-0">No commands yet. Start by clicking the microphone!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio elements for sounds -->
+    <audio id="listeningSound" preload="auto">
+        <source src="{{ url_for('static', filename='audio/listening.mp3') }}" type="audio/mpeg">
+    </audio>
+    <audio id="successSound" preload="auto">
+        <source src="{{ url_for('static', filename='audio/success.mp3') }}" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+</body>
+</html>
