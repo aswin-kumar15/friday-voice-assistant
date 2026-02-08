@@ -1,4 +1,3 @@
-import os
 from flask import Flask, render_template, request, jsonify, session
 from config import Config
 from services.speech_service import SpeechService
@@ -219,12 +218,18 @@ def health():
         'news_api': bool(Config.NEWS_API_KEY)
     })
 
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5000))
-
-    print("\n" + "=" * 50)
-    print("Flask app starting")
-    print(f"Listening on 0.0.0.0:{port}")
-    print("=" * 50 + "\n")
-
-    app.run(host="0.0.0.0", port=port)
+if __name__ == '__main__':
+    print("\n" + "="*60)
+    print("🎤 Voice-Activated Personal Assistant")
+    print("="*60)
+    print(f"Server running on http://localhost:5003")
+    print("\nFeatures:")
+    print("  Speech Recognition")
+    print("  Text-to-Speech")
+    print("  Weather Reports")
+    print("  News Headlines")
+    print("  Reminders & Timers")
+    print("  Jokes & General Queries")
+    print("="*60 + "\n")
+    
+    app.run(debug=Config.DEBUG, port=5003, threaded=True)
